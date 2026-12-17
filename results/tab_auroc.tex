@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{Referable AUROC at the new site vs.\ local labels $n_T$ (mean $\pm$ SE, 5 seeds $\times$ 2 draws). SE over seed means (draws averaged within a seed). Bold: the best method in each column and any method within 2 paired SE of it. The first row uses no local labels; recalibration alone does not change the ranking.}
+\label{tab:auroc}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Messidor-2} & \multicolumn{3}{c}{DDR} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & $n_T{=}25$ & 100 & 500 & 25 & 100 & 500 \\
+\midrule
+Training site only (no labels) & 0.628\,{\scriptsize$\pm$0.013} & 0.628\,{\scriptsize$\pm$0.013} & 0.628\,{\scriptsize$\pm$0.013} & 0.790\,{\scriptsize$\pm$0.011} & 0.790\,{\scriptsize$\pm$0.011} & 0.790\,{\scriptsize$\pm$0.011} \\
+\midrule
+Recalibrate only & 0.628\,{\scriptsize$\pm$0.013} & 0.628\,{\scriptsize$\pm$0.013} & 0.628\,{\scriptsize$\pm$0.013} & \textbf{0.790}\,{\scriptsize$\pm$0.011} & 0.790\,{\scriptsize$\pm$0.011} & 0.790\,{\scriptsize$\pm$0.011} \\
+Laplace update & 0.684\,{\scriptsize$\pm$0.014} & 0.729\,{\scriptsize$\pm$0.008} & \textbf{0.796}\,{\scriptsize$\pm$0.011} & \textbf{0.787}\,{\scriptsize$\pm$0.009} & \textbf{0.816}\,{\scriptsize$\pm$0.007} & 0.858\,{\scriptsize$\pm$0.006} \\
+Choose, then update & \textbf{0.729}\,{\scriptsize$\pm$0.006} & \textbf{0.744}\,{\scriptsize$\pm$0.009} & \textbf{0.795}\,{\scriptsize$\pm$0.014} & \textbf{0.789}\,{\scriptsize$\pm$0.006} & \textbf{0.826}\,{\scriptsize$\pm$0.003} & \textbf{0.864}\,{\scriptsize$\pm$0.005} \\
+Graham, then update & 0.699\,{\scriptsize$\pm$0.014} & \textbf{0.731}\,{\scriptsize$\pm$0.008} & \textbf{0.787}\,{\scriptsize$\pm$0.012} & \textbf{0.801}\,{\scriptsize$\pm$0.008} & 0.817\,{\scriptsize$\pm$0.003} & 0.850\,{\scriptsize$\pm$0.005} \\
+GP, local labels only & 0.577\,{\scriptsize$\pm$0.026} & 0.599\,{\scriptsize$\pm$0.018} & 0.726\,{\scriptsize$\pm$0.013} & 0.559\,{\scriptsize$\pm$0.005} & 0.685\,{\scriptsize$\pm$0.026} & 0.825\,{\scriptsize$\pm$0.007} \\
+GP, both sites pooled & 0.676\,{\scriptsize$\pm$0.011} & \textbf{0.720}\,{\scriptsize$\pm$0.010} & 0.771\,{\scriptsize$\pm$0.011} & \textbf{0.798}\,{\scriptsize$\pm$0.007} & \textbf{0.817}\,{\scriptsize$\pm$0.005} & 0.848\,{\scriptsize$\pm$0.003} \\
+Multi-fidelity GP & 0.541\,{\scriptsize$\pm$0.047} & 0.639\,{\scriptsize$\pm$0.016} & \textbf{0.789}\,{\scriptsize$\pm$0.011} & \textbf{0.796}\,{\scriptsize$\pm$0.005} & \textbf{0.820}\,{\scriptsize$\pm$0.005} & 0.856\,{\scriptsize$\pm$0.005} \\
+Ordinal, refit cutoffs & 0.600\,{\scriptsize$\pm$0.016} & 0.600\,{\scriptsize$\pm$0.016} & 0.600\,{\scriptsize$\pm$0.016} & 0.748\,{\scriptsize$\pm$0.003} & 0.748\,{\scriptsize$\pm$0.003} & 0.748\,{\scriptsize$\pm$0.003} \\
+\bottomrule
+\end{tabular}
+\end{table}
